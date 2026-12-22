@@ -242,8 +242,8 @@ img,svg,table{max-width:100% !important;}
   <!-- SPEAKING -->
   <section class="section">
     <div class="section-header"><h2>3. Speaking Practice 🗣️</h2><label class="mark"><input type="checkbox" class="tracker" onchange="updateProgress()"> Mark done</label></div>
-    <p class="intro">10 questions from easy → opinion. Answer first, then open 💡 Ideas and sample answers.</p>
-    <div class="teacher-note">👩‍🏫 <b>Teacher note:</b> Pair students in breakout rooms for Q4–7 to interview each other about their study habits, then share one tip they learned from their partner.</div>
+    <p class="intro">25 questions from easy → opinion and problem-solving. Answer first, then open 💡 Ideas and sample answers.</p>
+    <div class="teacher-note">👩‍🏫 <b>Teacher note:</b> Use Q1–10 for guided practice, Q11–20 in breakout-room interviews, and Q21–25 for longer discussion. Ask students to give one reason and one example whenever possible.</div>
     <div id="questions"></div>
   </section>
 
@@ -337,46 +337,26 @@ img,svg,table{max-width:100% !important;}
 
 <script>
 const QUESTIONS=[
- {lvl:'easy',em:'🏠',q:"Where do you usually do your homework?",
-  ideas:["place","quiet or noisy","'I do my homework…'"],
-  a1:"I do my homework in my bedroom.",
-  a2:"I usually do my homework in my bedroom because it's quiet. Sometimes I do it at the kitchen table after dinner. I like having my books and pens ready before I start."},
- {lvl:'easy',em:'⏰',q:"What time do you start your homework every day?",
-  ideas:["time","before / after dinner","how long it takes"],
-  a1:"I start my homework at six o'clock.",
-  a2:"I usually start my homework at six o'clock, after dinner. It normally takes about one hour. I try to finish before eight so I can relax a little."},
- {lvl:'easy',em:'📚',q:"Which subject do you have the most homework for?",
-  ideas:["subject name","how often","easy or hard"],
-  a1:"I have the most homework for maths.",
-  a2:"I have the most homework for maths because we get exercises almost every day. It's quite hard for me, so it takes a long time. My English homework is usually shorter."},
- {lvl:'medium',em:'📱',q:"What distracts you when you are doing homework?",
-  ideas:["phone","TV","noise","siblings","social media"],
-  a1:"My phone distracts me a lot.",
-  a2:"My phone distracts me the most, especially messages from friends. The TV in the living room is also noisy sometimes. I try to put my phone in another room so I can focus better."},
- {lvl:'medium',em:'🐌',q:"Do you ever leave your homework until the last minute? Why?",
-  ideas:["yes / no","reason","how you feel after"],
-  a1:"Yes, sometimes I leave it until late.",
-  a2:"Yes, sometimes I leave my homework until the last minute, especially when it's boring. I feel stressed and tired because I have to rush. I know it isn't a good habit, so I'm trying to improve."},
- {lvl:'medium',em:'🗓️',q:"How do you organise your homework and study time?",
-  ideas:["timetable","list","priorities","planner app"],
-  a1:"I write a list of my homework.",
-  a2:"I usually write a list of my homework in a notebook and do the hardest subject first. Sometimes I use a timetable app on my phone. This helps me remember deadlines."},
- {lvl:'medium',em:'🤝',q:"Who helps you with your homework at home?",
-  ideas:["parent or sibling","which subject","how they help"],
-  a1:"My mother sometimes helps me.",
-  a2:"My older sister sometimes helps me with English homework because she's good at grammar. My parents check my maths answers. I feel more confident when someone helps me."},
- {lvl:'opinion',em:'💭',q:"Do you think students get too much homework? Why or why not?",
-  ideas:["opinion","reason","example","compare"],
-  a1:"I think we get too much homework sometimes.",
-  a2:"In my opinion, students sometimes get too much homework, especially before exams. On one hand, homework helps us practise, but on the other hand, too much of it makes us tired and stressed. I think teachers should balance homework with free time."},
- {lvl:'opinion',em:'📱',q:"Is it a good idea to use your phone while studying? What do you think?",
-  ideas:["pros and cons","distraction vs tool","personal experience"],
-  a1:"I don't think it's a good idea.",
-  a2:"Personally, I don't think it's a good idea to use your phone while studying, because it's very distracting. However, a phone can be useful for looking up new words in a dictionary app. I'd agree that we should only use it for study, not for chatting."},
- {lvl:'opinion',em:'🌟',q:"What is the best way to build good study habits? Why?",
-  ideas:["routine","environment","rewards","compare methods"],
-  a1:"I think a fixed study time helps the most.",
-  a2:"I believe the best way to build good study habits is to study at the same time every day, in a quiet place. Some people prefer studying with friends, but I think studying alone helps me focus better. Setting small goals and giving yourself a break also makes a big difference."}
+ {lvl:'easy',em:'🏠',q:"Where do you usually do your homework?",ideas:["place","quiet or noisy","what is near you"],a1:"I do my homework in my bedroom.",a2:"I usually do my homework in my bedroom because it is quiet. I keep my books, pens, and laptop on my desk before I start."},
+ {lvl:'easy',em:'⏰',q:"What time do you usually start your homework?",ideas:["time","before or after dinner","weekday routine"],a1:"I start my homework at six o'clock.",a2:"I usually start at six o'clock after a short break. I try to finish before eight so I still have time to relax."},
+ {lvl:'easy',em:'📚',q:"Which subject gives you the most homework?",ideas:["subject","how often","easy or difficult"],a1:"Maths gives me the most homework.",a2:"Maths gives me the most homework because we get exercises almost every day. It is sometimes difficult, so I need more time for it."},
+ {lvl:'easy',em:'⌛',q:"How long does your homework usually take?",ideas:["minutes or hours","busy days","weekends"],a1:"It usually takes about one hour.",a2:"My homework usually takes about one hour, but on busy days it can take two hours. At weekends, I sometimes finish it more quickly."},
+ {lvl:'easy',em:'🖊️',q:"What things do you need before you start studying?",ideas:["books","pens","water","computer"],a1:"I need my books and pens.",a2:"Before I start, I prepare my books, pens, notebook, and a bottle of water. I also open the websites I need on my computer."},
+ {lvl:'medium',em:'📱',q:"What distracts you when you are doing homework?",ideas:["phone","TV","noise","siblings","social media"],a1:"My phone distracts me a lot.",a2:"My phone distracts me the most, especially messages from friends. I put it in another room when I really need to focus."},
+ {lvl:'medium',em:'🐌',q:"Do you ever leave homework until the last minute? Why?",ideas:["yes or no","reason","how you feel"],a1:"Yes, sometimes I start too late.",a2:"Yes, I sometimes leave homework until the last minute when it looks boring or difficult. Then I feel stressed because I have to rush."},
+ {lvl:'medium',em:'🗓️',q:"How do you organise your homework and study time?",ideas:["timetable","to-do list","planner app","priorities"],a1:"I write a homework list.",a2:"I write a list in my notebook and do the most important task first. A simple timetable helps me remember deadlines."},
+ {lvl:'medium',em:'🤝',q:"Who helps you when homework is difficult?",ideas:["parent","sibling","friend","teacher","how they help"],a1:"My older sister sometimes helps me.",a2:"My older sister helps me with English, and I ask my teacher when I do not understand the instructions. Their explanations make me feel more confident."},
+ {lvl:'medium',em:'🎧',q:"Do you study better with music or in silence?",ideas:["choice","kind of music","reason"],a1:"I study better in silence.",a2:"I study better in silence because music sometimes makes me sing instead of work. However, soft instrumental music is fine for easy tasks."},
+ {lvl:'medium',em:'🧠',q:"What do you do when you cannot understand a homework question?",ideas:["read again","check notes","ask someone","search safely"],a1:"I read the question again.",a2:"First, I read the question again and check my class notes. If I still do not understand, I ask a classmate or my teacher for help."},
+ {lvl:'medium',em:'😩',q:"How do you feel when you have too much homework?",ideas:["feelings","body","what helps"],a1:"I feel tired and stressed.",a2:"I feel tired and a little stressed when I have too much homework. Making a list and finishing one task at a time helps me feel calmer."},
+ {lvl:'medium',em:'📈',q:"Which study habit would you like to improve?",ideas:["start earlier","focus","check work","take notes"],a1:"I want to start earlier.",a2:"I would like to stop procrastinating and start my homework earlier. I think a fixed study time would help me build a better routine."},
+ {lvl:'medium',em:'💻',q:"How can technology help you with homework?",ideas:["dictionary","videos","documents","timer","risks"],a1:"I use an online dictionary.",a2:"Technology helps me check new words, watch explanation videos, and type assignments. I still need to think for myself and check whether information is reliable."},
+ {lvl:'medium',em:'🌙',q:"Is it better to study early or late at night? Why?",ideas:["energy","quiet","sleep","personal choice"],a1:"I think studying early is better.",a2:"For me, studying early is better because I have more energy and can sleep on time. Late-night study is quiet, but I often feel exhausted the next day."},
+ {lvl:'opinion',em:'💭',q:"Do students get too much homework? Why or why not?",ideas:["opinion","reason","example","balance"],a1:"I think students sometimes get too much homework.",a2:"In my opinion, students sometimes get too much homework, especially before tests. Homework is useful, but students also need time to rest, exercise, and spend time with family."},
+ {lvl:'opinion',em:'📵',q:"Should phones be kept away during study time?",ideas:["advantages","exceptions","rules"],a1:"Yes, phones should be kept away.",a2:"I think phones should normally be kept away because notifications break our concentration. We can use them only when we need a dictionary, timer, or learning app."},
+ {lvl:'opinion',em:'🏅',q:"Should teachers reward students for completing homework?",ideas:["motivation","fairness","types of rewards"],a1:"Small rewards can be helpful.",a2:"Small rewards can motivate students, especially younger learners. However, students should also understand that homework helps them improve, not only work for prizes."},
+ {lvl:'opinion',em:'⚖️',q:"What is a fair amount of homework for one school day?",ideas:["minutes","age","number of subjects","free time"],a1:"About one hour is fair for me.",a2:"For teenagers, I think about one hour on a normal day is fair. It may be longer before a test, but students should still have enough time to sleep and relax."},
+ {lvl:'opinion',em:'🌟',q:"What three tips would you give a student who wants better homework habits?",ideas:["routine","quiet place","breaks","deadlines","phone"],a1:"Start early, make a list, and turn off your phone.",a2:"My three tips are to start at the same time each day, make a short task list, and keep your phone away. I would also suggest taking short breaks and checking your work before submitting it."}
 ];
 
 const STARTERS=[
@@ -501,7 +481,7 @@ updateProgress();
   }
 })();
 </script>
-<script id="els-speaking-practice" data-lesson="Teens_M1_W5_A2plus" data-variant="base">(() => {
+<script id="els-speaking-practice" data-lesson="Teens_M1_W5_A2plus" data-variant="extended">(() => {
   'use strict';
   const [, track, , week, level] = (document.currentScript.dataset.lesson || '')
     .match(/^(Adults|Teens|Kids|KidsPreA1)_M([1-4])_W(\d{1,2})_(PreA1|[AB][12](?:plus)?)$/) || [];
